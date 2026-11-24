@@ -23,6 +23,7 @@
 </template>
 
 <script setup>
+// TODO: check CKEditor setup and add missing functionality
 import { computed, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue';
 import { Ckeditor } from '@ckeditor/ckeditor5-vue';
 import { ClassicEditor } from 'ckeditor5';

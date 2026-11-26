@@ -123,9 +123,9 @@ vendor/bin/phpunit
 
 The backend uses the existing phpList upload directory parameters:
 
-- `phplist.upload_images_dir`
+- `uploads.images_dir`
 
-Uploads are stored below `public/<phplist.upload_images_dir>/ckeditor5/`.
+Uploads are stored below `public/<uploads.images_dir>/ckeditor5/`.
 
 ### Limitations
 

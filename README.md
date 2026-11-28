@@ -35,17 +35,8 @@ php bin/console assets:install public --symlink --relative
 
 ### Frontend (Vue/CKEditor) assets
 
-The compiled JS/CSS for this module's Vue components live in the git-tracked
-[`dist/`](dist) directory, built with `yarn build:dist` (Symfony Webpack
-Encore, output path `dist/`, public path `/build`). Consumers do not need
-Node.js/Yarn or this package's JS dependencies (Vue, CKEditor, etc.) — just
-copy `dist/` into the host application's `public/build/` directory as part of
-the host's Composer install/update step.
-
-`dist/` must be rebuilt (`yarn build:dist`) and committed whenever
-`assets/` changes, before tagging a release.
-
-This module serves its frontend files from `/`.
+The compiled JS/CSS live in the git-tracked [`dist/`](dist) directory. See
+[docs/frontend-assets.md](docs/frontend-assets.md) for how to build and consume them.
 
 
 ## Contributing to this package
@@ -59,76 +50,14 @@ This project adheres to a [Contributor Code of Conduct](CODE_OF_CONDUCT.md).
 By participating in this project and its community, you are expected to uphold
 this code.
 
-## Commands for running this project for local testing
-```bash
-# Start the Symfony local server
-symfony local:server:start
-```
+## Local development
 
-```bash
-# Compile and watch assets (including Vue.js components)
-yarn encore dev --watch
-```
+See [docs/local-development.md](docs/local-development.md) for commands to run the project locally.
 
 ## Vue.js Integration
-This project uses Vue.js for interactive UI components. Vue components are located in the `assets/vue/` directory and are mounted to specific DOM elements:
 
-- `App.vue` is mounted to the element with ID `vue-app`
-
-To add new Vue components:
-1. Create the component in the `assets/vue/` directory
-2. Import and mount it in `assets/app.js`
-3. Add a mount point in the appropriate template
+See [docs/vue.md](docs/vue.md).
 
 ## CKEditor 5 Integration
 
-The rich text editor lives in `assets/editor/` and is exposed to the existing forms through `assets/vue/components/base/CkEditorField.vue`.
-
-### Architecture
-
-- `assets/editor/CkEditor.vue` is the reusable Vue 3 editor component.
-- `assets/editor/uploadAdapter.ts` provides CKEditor upload support against a Symfony endpoint.
-- `assets/editor/assetBrowserPlugin.js` adds a toolbar button that opens the native asset browser.
-- `assets/editor/EditorAssetPicker.vue` shows existing uploaded files and inserts them as images or links.
-- `assets/editor/plugins.ts` and `assets/editor/toolbar.ts` keep the editor configuration isolated and reusable.
-- `src/Service/EditorUploadService.php` stores uploads in the public filesystem and returns a browser URL.
-- `src/Controller/EditorUploadController.php` accepts authenticated uploads and lists existing assets.
-
-### Reused from the legacy plugin
-
-- upload path conventions
-- image validation rules
-- public-file URL generation strategy
-- file storage separation for editor content
-- asset browsing behavior, expressed as a native Vue modal instead of a popup window
-
-### New behavior
-
-- Vue component with `v-model`
-- configurable toolbar and CKEditor options
-- upload adapter with progress support
-- cleanup on unmount
-- read-only mode support
-- existing file browser for reusing uploaded content
-
-### Build and test
-
-```bash
-yarn encore dev
-yarn test:vue
-vendor/bin/phpunit
-```
-
-### Configuration
-
-The backend uses the existing phpList upload directory parameters:
-
-- `uploads.images_dir`
-
-Uploads are stored below `public/<uploads.images_dir>/ckeditor5/`.
-
-### Limitations
-
-- This integration only covers image uploads from CKEditor.
-- elFinder is not embedded in the frontend UI; the frontend now provides a native asset browser instead.
-- Existing legacy HTML content is preserved as-is, but custom HTML support still depends on CKEditor 5 output rules.
+See [docs/ckeditor.md](docs/ckeditor.md) for architecture, configuration and limitations.

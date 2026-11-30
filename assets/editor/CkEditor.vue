@@ -23,13 +23,19 @@
 </template>
 
 <script setup>
-// TODO: check CKEditor setup and add missing functionality
 import { computed, onBeforeUnmount, ref, shallowRef, useId, watch } from 'vue';
 import { Ckeditor } from '@ckeditor/ckeditor5-vue';
 import { ClassicEditor } from 'ckeditor5';
 
 import { DEFAULT_PLUGINS } from './plugins.ts';
-import { DEFAULT_IMAGE_TOOLBAR, DEFAULT_TOOLBAR } from './toolbar.ts';
+import {
+  DEFAULT_FONT_FAMILY,
+  DEFAULT_FONT_SIZE,
+  DEFAULT_HEADING_OPTIONS,
+  DEFAULT_IMAGE_TOOLBAR,
+  DEFAULT_TABLE_CONTENT_TOOLBAR,
+  DEFAULT_TOOLBAR,
+} from './toolbar.ts';
 import EditorUploadAdapter from './uploadAdapter.ts';
 import EditorAssetPicker from './EditorAssetPicker.vue';
 
@@ -149,7 +155,11 @@ const editorConfig = computed(() => {
       ...(Array.isArray(props.plugins) ? props.plugins : []),
       ...extraPlugins,
     ],
-    toolbar,
+    toolbar: { items: toolbar, shouldNotGroupWhenFull: true },
+    heading: { options: DEFAULT_HEADING_OPTIONS, ...(config.heading || {}) },
+    fontSize: { ...DEFAULT_FONT_SIZE, ...(config.fontSize || {}) },
+    fontFamily: { ...DEFAULT_FONT_FAMILY, ...(config.fontFamily || {}) },
+    table: { contentToolbar: DEFAULT_TABLE_CONTENT_TOOLBAR, ...(config.table || {}) },
     image: imageConfig,
     htmlSupport,
     openAssetPicker: openAssetPicker,

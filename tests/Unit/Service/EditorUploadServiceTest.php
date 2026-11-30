@@ -153,13 +153,14 @@ final class EditorUploadServiceTest extends TestCase
         self::assertSame(100, $assets[1]->modifiedAt);
     }
 
-    public function testListAssetsSkipsDirectoriesAndUnnamedEntries(): void
+    public function testListAssetsSkipsDirectoriesHiddenAndUnnamedEntries(): void
     {
         $uploadsClient = $this->createMock(UploadsClient::class);
         $uploadsClient->method('getUploads')->willReturn([
             'files' => [
                 ['type' => 'file'],
                 ['name' => 'nested', 'type' => 'directory'],
+                ['name' => '.gitkeep', 'type' => 'file', 'url' => 'http://api.phplist.test/uploads/.gitkeep'],
                 [
                     'name' => 'kept.png',
                     'type' => 'file',

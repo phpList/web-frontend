@@ -127,7 +127,8 @@ final class EditorUploadService
         $items = [];
         foreach ($files as $file) {
             $fileName = (string) ($file['name'] ?? '');
-            if ($fileName === '') {
+            // Skip hidden files such as .gitkeep, as the legacy elFinder connector does.
+            if ($fileName === '' || str_starts_with($fileName, '.')) {
                 continue;
             }
 

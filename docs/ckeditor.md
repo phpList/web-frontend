@@ -45,6 +45,17 @@ The backend uses the existing phpList upload directory parameters:
 
 Uploads are stored below `public/<uploads.images_dir>/ckeditor5/`.
 
+## Parity with the legacy CKEditor5Plugin
+
+The installed `ckeditor5` npm package (48.x) provides every plugin used by phplist3's `CKEditor5Plugin`, so the plugin's bundled build is not reused. The editor mirrors its configuration:
+
+- same plugin set, including `HtmlComment` (keeps HTML comments such as Outlook conditionals) and `ImageTextAlternative`
+- General HTML Support allowing all elements, attributes, classes and styles, with `script`, `iframe` and `on*` attributes disallowed
+- table content toolbar (rows, columns, merge, table and cell properties)
+- headings 1-6, free-form font family and size values, a non-grouping toolbar
+
+Only the file manager differs: the legacy plugin opens elFinder in a popup, while this project uses the native asset browser and upload adapter.
+
 ## Limitations
 
 - This integration only covers image uploads from CKEditor.

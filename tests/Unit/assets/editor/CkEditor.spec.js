@@ -31,6 +31,7 @@ vi.mock('ckeditor5', () => ({
   TableProperties: {},
   TableToolbar: {},
   HorizontalLine: {},
+  HtmlComment: {},
   HtmlEmbed: {},
   SourceEditing: {},
   RemoveFormat: {},
@@ -47,6 +48,7 @@ vi.mock('ckeditor5', () => ({
   ImageToolbar: {},
   ImageCaption: {},
   ImageStyle: {},
+  ImageTextAlternative: {},
   ImageResize: {},
   ImageUpload: {},
   ImageInsert: {},
@@ -117,8 +119,12 @@ describe('CkEditor', () => {
     const config = editor.props('config')
 
     expect(config.licenseKey).toBe('GPL')
-    expect(config.toolbar).toContain('insertImage')
-    expect(config.toolbar).toContain('assetBrowser')
+    expect(config.toolbar.items).toContain('insertImage')
+    expect(config.toolbar.items).toContain('assetBrowser')
+    expect(config.toolbar.shouldNotGroupWhenFull).toBe(true)
+    expect(config.heading.options).toHaveLength(7)
+    expect(config.table.contentToolbar).toContain('tableProperties')
+    expect(config.fontFamily.supportAllValues).toBe(true)
     expect(config.htmlSupport.allow[0].name).toBeDefined()
   })
 

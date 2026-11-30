@@ -493,15 +493,7 @@ const canQueueCampaign = computed(() =>
     activeCampaignId.value > 0
 )
 
-// Getters keep the labels reactive to language changes.
-const validationFieldLabels = {
-  get 'format.sendFormat'() { return t('campaign_edit.format.send_format') },
-  get 'schedule.repeatUntil'() { return t('campaign_edit.schedule.repeat_until') },
-  get 'schedule.requeueUntil'() { return t('campaign_edit.schedule.requeue_until') },
-  get 'schedule.embargo'() { return t('campaign_edit.schedule.embargo') }
-}
-
-const {formatValidationErrors} = useApiValidationErrors(validationFieldLabels)
+const {formatValidationErrors} = useApiValidationErrors()
 
 const normalizeListIds = (values) =>
   values

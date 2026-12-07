@@ -157,7 +157,9 @@ const editorConfig = computed(() => {
     ],
     toolbar: { items: toolbar, shouldNotGroupWhenFull: true },
     heading: { options: DEFAULT_HEADING_OPTIONS, ...(config.heading || {}) },
-    fontSize: { ...DEFAULT_FONT_SIZE, ...(config.fontSize || {}) },
+    fontSize: config.fontSize?.options
+      ? config.fontSize
+      : { ...DEFAULT_FONT_SIZE, ...(config.fontSize || {}) },
     fontFamily: { ...DEFAULT_FONT_FAMILY, ...(config.fontFamily || {}) },
     table: { contentToolbar: DEFAULT_TABLE_CONTENT_TOOLBAR, ...(config.table || {}) },
     image: imageConfig,

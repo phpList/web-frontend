@@ -39,11 +39,9 @@ vendor/bin/phpunit
 
 ## Configuration
 
-The backend uses the existing phpList upload directory parameters:
+Uploads are not written by the frontend. `EditorUploadService` sends the file to the phpList REST API through `UploadsClient`, and the API decides where it is stored (its own storage configuration). The frontend does not use `uploads.images_dir` and has no local `ckeditor5/` directory.
 
-- `uploads.images_dir`
-
-Uploads are stored below `public/<uploads.images_dir>/ckeditor5/`.
+Stored files are served from the API as `/uploadimages/<name>`; the editor inserts the URL returned by the API (falling back to `/uploadimages/<name>` built from the file name). The asset browser lists the same `uploadimages` directory through the API.
 
 ## Parity with the legacy CKEditor5Plugin
 

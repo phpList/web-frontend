@@ -2914,6 +2914,10 @@ This action cannot be undone.</target>
         <source>public_page_editor.errors.save_failed</source>
         <target>Failed to save public page.</target>
       </trans-unit>
+      <trans-unit id="validation.field_fallback" resname="validation.field_fallback">
+        <source>validation.field_fallback</source>
+        <target>Field</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -58,8 +58,11 @@ jobs:
 
       - name: Install Symfony CLI
         run: |
-          curl -sS https://get.symfony.com/cli/installer | bash
-          mv $HOME/.symfony*/bin/symfony /usr/local/bin/symfony
+          SYMFONY_BIN_DIR="$HOME/.config/symfony-cli/bin"
+          mkdir -p "$SYMFONY_BIN_DIR"
+          curl -sS https://get.symfony.com/cli/installer | bash -s -- --install-dir "$SYMFONY_BIN_DIR"
+          echo "$SYMFONY_BIN_DIR" >> "$GITHUB_PATH"
+          export PATH="$SYMFONY_BIN_DIR:$PATH"
           symfony version
       - name: Install Google Chrome
         run: |

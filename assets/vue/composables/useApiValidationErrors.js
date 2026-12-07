@@ -1,15 +1,38 @@
 import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const ERROR_BORDER_CLASSES = 'border border-red-300 dark:border-red-500/40 focus:ring-red-500 focus:border-red-500'
 const NORMAL_BORDER_CLASSES = 'border border-slate-300 dark:border-slate-600 focus:ring-blue-500 focus:border-blue-500'
 
 export function useApiValidationErrors(fieldLabels = {}) {
-  // TODO: translate the field-name prefix of validation errors. The API already answers in the UI language
-  //  (Accept-Language), but the "<Field>: " prefix built here is English unless the caller passes a label in
-  //  fieldLabels (CampaignEditView only covers 4 fields). Add translated labels for the remaining fields
-  //  (subject, fromField, replyTo, toField, template, ...) and translate the generic 'Field' fallback below.
+  const { t } = useI18n()
+
+  // Labels for the campaign request fields the API reports as "<section>.<field>". Getters keep them
+  // reactive to language changes. Callers can override or extend them through fieldLabels.
+  const defaultFieldLabels = {
+    get 'content.subject'() { return t('campaign_edit.content.subject') },
+    get 'content.text'() { return t('campaign_edit.content.html_content') },
+    get 'content.footer'() { return t('campaign_edit.content.footer') },
+    get 'format.sendFormat'() { return t('campaign_edit.format.send_format') },
+    get templateId() { return t('campaign_edit.format.use_template') },
+    get 'schedule.embargo'() { return t('campaign_edit.schedule.embargo') },
+    get 'schedule.repeatInterval'() { return t('campaign_edit.schedule.repeat_interval') },
+    get 'schedule.repeatUntil'() { return t('campaign_edit.schedule.repeat_until') },
+    get 'schedule.requeueInterval'() { return t('campaign_edit.schedule.requeue_interval') },
+    get 'schedule.requeueUntil'() { return t('campaign_edit.schedule.requeue_until') },
+    get 'options.fromField'() { return t('campaign_edit.finish.from') },
+    get 'options.replyTo'() { return t('campaign_edit.finish.reply_to') },
+    get 'options.toField'() { return t('campaign_edit.finish.to_field') },
+  }
+
   const normalizeFieldName = (fieldPath = '') => {
-    if (fieldLabels[fieldPath]) return fieldLabels[fieldPath]
+    // The API reports snake_case paths (options.from_field); labels are keyed by the camelCase property.
+    const camelPath = String(fieldPath).replace(/_([a-z])/g, (_, char) => char.toUpperCase())
+
+    for (const key of [fieldPath, camelPath]) {
+      if (fieldLabels[key]) return fieldLabels[key]
+      if (defaultFieldLabels[key]) return defaultFieldLabels[key]
+    }
 
     const fallback = String(fieldPath)
       .split('.')
@@ -19,7 +42,7 @@ export function useApiValidationErrors(fieldLabels = {}) {
       ?.replace(/([a-z])([A-Z])/g, '$1 $2')
       ?.trim()
 
-    if (!fallback) return 'Field'
+    if (!fallback) return t('validation.field_fallback')
     return fallback.charAt(0).toUpperCase() + fallback.slice(1)
   }
 

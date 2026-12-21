@@ -64,6 +64,21 @@
         <AdminNotifications />
 
         <button
+            v-if="isSnowAvailable"
+            type="button"
+            class="flex items-center justify-center p-2 transition-colors"
+            :class="isSnowEnabled
+              ? 'text-white dark:text-sky-200'
+              : 'text-slate-300 hover:text-white dark:text-slate-500 dark:hover:text-white'"
+            :aria-label="isSnowEnabled ? 'Turn off snow' : 'Turn on snow'"
+            :aria-pressed="isSnowEnabled ? 'true' : 'false'"
+            :title="isSnowEnabled ? 'Turn off snow' : 'Turn on snow'"
+            @click="toggleSnow"
+        >
+          <BaseIcon name="snowflake" inherit-color />
+        </button>
+
+        <button
             type="button"
             class="flex items-center justify-center p-2 text-slate-100 hover:text-white dark:text-slate-350 dark:hover:text-white transition-colors"
             :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
@@ -89,6 +104,7 @@ import LanguageSelect from "../components/base/LanguageSelect.vue";
 import AdminNotifications from "../components/notifications/AdminNotifications.vue";
 import { useSidebar } from "../composables/useSidebar";
 import { useDarkMode } from "../composables/useDarkMode";
+import { useSnow } from "../composables/useSnow";
 import { useCurrentAdmin } from "../composables/useCurrentAdmin";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { Requests } from "@tatevikgr/rest-api-client";
@@ -96,6 +112,7 @@ import { subscribersClient, campaignClient } from "../api";
 
 const { openSidebar } = useSidebar();
 const { isDark, toggleDarkMode } = useDarkMode();
+const { isSnowAvailable, isSnowEnabled, toggleSnow } = useSnow();
 const { loadCurrentAdmin } = useCurrentAdmin();
 
 const searchQuery = ref('');

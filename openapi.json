@@ -1686,7 +1686,7 @@
                     {
                         "name": "uid",
                         "in": "query",
-                        "description": "Download token (subscriber email or word \"forwarded\")",
+                        "description": "Signed download token from the attachment link in the campaign email. It is only valid for the attachment it was issued for.",
                         "required": true,
                         "schema": {
                             "type": "string"

@@ -2,24 +2,24 @@
   "entrypoints": {
     "app": {
       "js": [
-        "/build/runtime.07ec7987.js",
-        "/build/app.6bfa0d5d.js"
+        "/build/runtime.9f7ceacd.js",
+        "/build/app.4693c0c0.js"
       ],
       "css": [
-        "/build/app.d06ccee2.css"
+        "/build/app.fe310fb7.css"
       ]
     },
     "styles": {
       "js": [
-        "/build/runtime.07ec7987.js"
+        "/build/runtime.9f7ceacd.js"
       ],
       "css": [
-        "/build/styles.d06ccee2.css"
+        "/build/styles.fe310fb7.css"
       ]
     },
     "color": {
       "js": [
-        "/build/runtime.07ec7987.js"
+        "/build/runtime.9f7ceacd.js"
       ],
       "css": [
         "/build/color.01206175.css"
@@ -27,7 +27,7 @@
     },
     "subscribe": {
       "js": [
-        "/build/runtime.07ec7987.js"
+        "/build/runtime.9f7ceacd.js"
       ],
       "css": [
         "/build/subscribe.f3c3dcbd.css"
